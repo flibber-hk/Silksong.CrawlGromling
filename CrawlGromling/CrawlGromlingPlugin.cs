@@ -41,7 +41,6 @@ public partial class CrawlGromlingPlugin : BaseUnityPlugin
             cursor.EmitDelegate<Func<int, ActivateRandomChild, int>>((x, component) => 
             {
                 if (component.gameObject.scene.name.ToLowerInvariant() == "crawl_01"
-                && component.transform
                 )
                 {
                     if (component.children.Length == 5 && SelectedChildIndex5.Value != -1)
