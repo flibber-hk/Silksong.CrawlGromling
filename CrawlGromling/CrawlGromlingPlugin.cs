@@ -44,7 +44,7 @@ public partial class CrawlGromlingPlugin : BaseUnityPlugin
                 && component.transform
                 )
                 {
-                    if (component.children.Length == 5 && SelectedChildIndex5?.Value == 5)
+                    if (component.children.Length == 5 && SelectedChildIndex5.Value != -1)
                     {
                         int idx = SelectedChildIndex5.Value;
                         try
@@ -59,7 +59,7 @@ public partial class CrawlGromlingPlugin : BaseUnityPlugin
                         
                         return idx;
                     }
-                    if (component.children.Length == 2 && SelectedChildIndex2?.Value == 2)
+                    if (component.children.Length == 2 && SelectedChildIndex2.Value != -1)
                     {
                         int idx = SelectedChildIndex2.Value;
                         try
