@@ -46,13 +46,33 @@ public partial class CrawlGromlingPlugin : BaseUnityPlugin
                 {
                     if (component.children.Length == 5 && SelectedChildIndex5?.Value == 5)
                     {
-                        Logger.LogInfo($"Setting index to {SelectedChildIndex5.Value} for go {component.name}");
-                        return SelectedChildIndex5.Value;
+                        int idx = SelectedChildIndex5.Value;
+                        try
+                        {
+                            Logger.LogInfo($"Setting index to {idx} for go {component.name}");
+                            Logger.LogInfo($"Child name {component.children[idx].name}");
+                        }
+                        catch ( Exception)
+                        {
+                            Logger.LogError($"Error logging for component {component.name}");
+                        }
+                        
+                        return idx;
                     }
                     if (component.children.Length == 2 && SelectedChildIndex2?.Value == 2)
                     {
-                        Logger.LogInfo($"Setting index to {SelectedChildIndex2.Value} for go {component.name}");
-                        return SelectedChildIndex2.Value;
+                        int idx = SelectedChildIndex2.Value;
+                        try
+                        {
+                            Logger.LogInfo($"Setting index to {idx} for go {component.name}");
+                            Logger.LogInfo($"Child name {component.children[idx].name}");
+
+                        }
+                        catch (Exception)
+                        {
+                            Logger.LogError($"Error logging for component {component.name}");
+                        }
+                        return idx;
                     }
                 }
 
