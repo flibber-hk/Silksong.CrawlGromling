@@ -35,6 +35,7 @@ public partial class CrawlGromlingPlugin : BaseUnityPlugin
     {
         ILCursor cursor = new(il);
         if (cursor.TryGotoNext(
+            MoveType.After,
             i => i.MatchCall(typeof(UnityEngine.Random), nameof(UnityEngine.Random.Range))
             ))
         {
