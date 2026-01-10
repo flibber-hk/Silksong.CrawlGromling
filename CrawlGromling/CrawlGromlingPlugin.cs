@@ -1,0 +1,63 @@
+using BepInEx;
+using BepInEx.Configuration;
+using Mono.Cecil.Cil;
+using MonoMod.Cil;
+using MonoMod.RuntimeDetour;
+using System;
+using System.Reflection;
+
+namespace CrawlGromling;
+
+// TODO - adjust the plugin guid as needed
+[BepInAutoPlugin(id: "io.github.flibber-hk.crawlgromling")]
+public partial class CrawlGromlingPlugin : BaseUnityPlugin
+{
+    private ConfigEntry<int> SelectedChildIndex5;
+    private ConfigEntry<int> SelectedChildIndex2;
+
+    private void Awake()
+    {
+        new ILHook(
+            typeof(ActivateRandomChild).GetMethod(nameof(ActivateRandomChild.DoActivateRandomChildren),
+            BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic),
+            ModifyChild);
+
+        SelectedChildIndex5 = Config.Bind("General", "SelectedChildIndex5", -1,
+            "The worm index to choose. This should be 0,1,2,3,4. Or -1 to disable the behaviour.");
+        SelectedChildIndex2 = Config.Bind("General", "SelectedChildIndex2", -1,
+            "The worm index to choose. This should be 0,1. Or -1 to disable the behaviour.");
+
+        Logger.LogInfo($"Plugin {Name} ({Id}) has loaded!");
+    }
+
+    private void ModifyChild(ILContext il)
+    {
+        ILCursor cursor = new(il);
+        while (cursor.TryGotoNext(
+            i => i.MatchCall(typeof(UnityEngine.Random), nameof(UnityEngine.Random.Range))
+            ))
+        {
+            cursor.Emit(OpCodes.Ldarg_0);
+            cursor.EmitDelegate<Func<int, ActivateRandomChild, int>>((x, component) => 
+            {
+                if (component.gameObject.scene.name.ToLowerInvariant() == "crawl_01"
+                && component.transform
+                )
+                {
+                    if (component.children.Length == 5 && SelectedChildIndex5?.Value == 5)
+                    {
+                        Logger.LogInfo($"Setting index to {SelectedChildIndex5.Value} for go {component.name}");
+                        return SelectedChildIndex5.Value;
+                    }
+                    if (component.children.Length == 2 && SelectedChildIndex2?.Value == 2)
+                    {
+                        Logger.LogInfo($"Setting index to {SelectedChildIndex2.Value} for go {component.name}");
+                        return SelectedChildIndex2.Value;
+                    }
+                }
+
+                return x;
+            });
+        }
+    }
+}
