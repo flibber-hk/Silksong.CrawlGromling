@@ -22,7 +22,7 @@ public partial class CrawlGromlingPlugin : BaseUnityPlugin
             BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic),
             ModifyChild);
 
-        SelectedChildIndex5 = Config.Bind("General", "SelectedChildIndex5", -1,
+        SelectedChildIndex5 = Config.Bind("General", "SelectedChildIndex5", 3,
             "The worm index to choose. This should be 0,1,2,3,4. Or -1 to disable the behaviour.");
         SelectedChildIndex2 = Config.Bind("General", "SelectedChildIndex2", -1,
             "The worm index to choose. This should be 0,1. Or -1 to disable the behaviour.");
