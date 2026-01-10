@@ -14,10 +14,11 @@ public partial class CrawlGromlingPlugin : BaseUnityPlugin
 {
     private ConfigEntry<int> SelectedChildIndex5;
     private ConfigEntry<int> SelectedChildIndex2;
+    private static ILHook _hook;
 
     private void Awake()
     {
-        new ILHook(
+        _hook = new(
             typeof(ActivateRandomChild).GetMethod(nameof(ActivateRandomChild.DoActivateRandomChildren),
             BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic),
             ModifyChild);
@@ -33,7 +34,7 @@ public partial class CrawlGromlingPlugin : BaseUnityPlugin
     private void ModifyChild(ILContext il)
     {
         ILCursor cursor = new(il);
-        while (cursor.TryGotoNext(
+        if (cursor.TryGotoNext(
             i => i.MatchCall(typeof(UnityEngine.Random), nameof(UnityEngine.Random.Range))
             ))
         {
